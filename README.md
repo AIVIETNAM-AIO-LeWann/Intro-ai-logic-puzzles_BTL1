@@ -10,9 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1/actions/workflows/tests.yml"><img src="https://github.com/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1/actions/workflows/tests.yml/badge.svg?branch=main" alt="Trạng thái kiểm thử trên main"></a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10 trở lên">
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-244e42" alt="Giao diện HTML, CSS và JavaScript">
+  <a href="https://github.com/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Tests" alt="Trạng thái kiểm thử trên main"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10 trở lên">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
 </p>
 
 <p align="center">
