@@ -1,14 +1,38 @@
-# 🧩 Mạch — Logic Lab
+<p align="center">
+  <img src="docs/images/readme/cover.png" alt="Mạch — Logic Lab: minh họa đường ống và các ô đèn" width="100%">
+</p>
 
-Bài tập lớn Nhập môn AI: giải **Pipes** và **Light Up (Akari)** bằng **DFS** và **Greedy Best-First Search**, với giao diện web để chơi và xem thuật toán từng bước.
+<h1 align="center">Mạch · Logic Lab</h1>
 
-**Python 3.10+ · HTML / CSS / JavaScript · 2 game · 8 màn chơi**
+<p align="center">
+  <strong>Chơi puzzle. Khám phá cách máy tìm lời giải.</strong><br>
+  Pipes và Light Up (Akari) với DFS, Greedy Best-First và gợi ý theo bảng đang chơi.
+</p>
 
-Bản hoàn thiện có solver, CLI đọc input JSON, kiểm thử tự động, benchmark **26 input**, báo cáo kỹ thuật và slide thuyết trình.
+<p align="center">
+  <a href="https://github.com/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Tests" alt="Trạng thái kiểm thử trên main"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10 trở lên">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+</p>
 
-## 🚀 Clone và chạy
+<p align="center">
+  <a href="#-chạy-trên-máy">Chạy ứng dụng</a> ·
+  <a href="#-hai-bài-toán-một-không-gian-thực-hành">Khám phá</a> ·
+  <a href="#-quan-sát-máy-tìm-lời-giải">Demo tìm kiếm</a> ·
+  <a href="output/pdf/BTL1_Bao_cao.pdf">Báo cáo PDF</a>
+</p>
 
-Cần **Git** và **Python 3.10 trở lên**. Chạy local không cần cài thêm thư viện.
+Ứng dụng thực hành cho **Bài tập lớn 1 — Nhập môn AI**, kết hợp chơi trực tiếp, quan sát quá trình tìm kiếm và đo hiệu năng giải thuật. Phần giải bài toán chạy bằng Python; giao diện web dùng HTML, CSS và JavaScript thuần.
+
+| 🧩 Trò chơi | 🔎 Giải thuật | 🎮 Màn có sẵn | 📊 Bộ benchmark |
+| :---: | :---: | :---: | :---: |
+| Pipes · Light Up | DFS · Greedy Best-First | 8 màn, mỗi game 4 màn | 26 input × 2 giải thuật |
+
+## 🚀 Chạy trên máy
+
+Cần **Git** và **Python 3.10+**. Chạy local không cần cài thêm thư viện Python hoặc build frontend.
 
 ```bash
 git clone https://github.com/AIVIETNAM-AIO-LeWann/Intro-ai-logic-puzzles_BTL1.git
@@ -16,96 +40,150 @@ cd Intro-ai-logic-puzzles_BTL1
 python app.py
 ```
 
-Mở **http://127.0.0.1:8765** trên trình duyệt. Giữ terminal đang chạy; nhấn `Ctrl+C` để dừng.
+Mở **[http://127.0.0.1:8765](http://127.0.0.1:8765)** trên trình duyệt. Giữ terminal mở; nhấn `Ctrl+C` để dừng server.
 
-- **Windows:** nếu không nhận `python`, thử `py -3 app.py`.
-- **PowerShell:** chạy `.\start.ps1` (hoặc `.\start.ps1 -Port 8766`); script tự tìm Python đã cài hoặc runtime đi kèm Codex, bỏ qua alias Microsoft Store không chạy được.
-- **macOS / Linux:** dùng `python3 app.py`.
-- **Cổng bị trùng:** chạy `python app.py --port 8766`, mở `http://127.0.0.1:8766`.
+<details>
+<summary><strong>Windows, macOS/Linux và xử lý lỗi khởi chạy</strong></summary>
 
-> Chạy qua Python, không mở trực tiếp `index.html` hoặc dùng Live Server. Sau khi cập nhật code, khởi động lại server và tải lại trang bằng `Ctrl+F5`.
+- **Windows:** nếu không nhận lệnh `python`, dùng `py -3 app.py` hoặc chạy `.\start.ps1` trong PowerShell.
+- **macOS/Linux:** dùng `python3 app.py`.
+- **Cổng đang bận:** chạy `python app.py --port 8766`, rồi mở `http://127.0.0.1:8766`.
+- **Sau khi cập nhật code:** khởi động lại server và tải lại trang bằng `Ctrl+F5`.
 
-## ✨ Tính năng
+Ứng dụng cần API Python: hãy mở địa chỉ server ở trên, thay vì mở trực tiếp `web/index.html` hoặc dùng Live Server.
 
-- Mỗi game có **4 màn**, hỗ trợ hoàn tác, làm lại và lưu tiến độ trên trình duyệt.
-- **Gợi ý theo bảng hiện tại**; đề xuất sửa khi các lựa chọn không còn lời giải.
-- Hoạt ảnh hướng dẫn xoay ống và thông báo hoàn thành kèm thời gian, số nước đi.
-- Chọn **DFS / Greedy**, xem từng trạng thái tìm kiếm hoặc chạy demo tự động.
-- Đo thời gian và bộ nhớ bằng công cụ benchmark riêng.
-- Chạy solver độc lập từ terminal với màn có sẵn hoặc input JSON tự tạo.
-- Điều khiển bảng bằng phím mũi tên; Shift + Enter xoay ngược / đánh dấu ×.
+</details>
 
-## 🎮 Cách chơi
+## 🧩 Hai bài toán, một không gian thực hành
 
-| | Pipes | Light Up |
-|---|---|---|
-| Mục tiêu | Nối tất cả ống thành một mạng, không đầu hở hoặc vòng kín | Chiếu sáng mọi ô trắng, thỏa các ô số, không để đèn chiếu vào nhau |
-| Nhấn trái | Xoay ống theo chiều kim đồng hồ | Đặt / bỏ đèn |
-| Nhấn phải | Xoay ngược chiều kim đồng hồ | Đặt / bỏ dấu × (không đặt đèn) |
+<table>
+  <tr>
+    <th width="50%">Pipes · Kết nối</th>
+    <th width="50%">Light Up · Thắp sáng</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/pipes.png" alt="Giao diện chơi Pipes với lưới ống 6 × 6" width="100%"></td>
+    <td><img src="docs/images/lightup.png" alt="Giao diện chơi Light Up với lưới 7 × 7 và các ô số" width="100%"></td>
+  </tr>
+  <tr>
+    <td>Xoay các mảnh ống thành <strong>một mạng duy nhất</strong>, khớp mọi đầu nối, không đầu hở hoặc vòng kín.</td>
+    <td>Đặt đèn để <strong>chiếu sáng mọi ô trắng</strong>, thỏa số đèn quanh ô số và không để hai đèn chiếu vào nhau.</td>
+  </tr>
+</table>
 
-Gợi ý giữ hướng các ô Pipes đã chỉnh (có chấm nhỏ), hoặc giữ đèn và dấu × của Light Up. Máy chỉ thay đổi bảng khi bạn bấm **Áp dụng**. Luật chi tiết nằm trong nút **Cách chơi** trên giao diện.
+| Thao tác | Pipes | Light Up |
+| --- | --- | --- |
+| Nhấn trái / Enter / Space | Xoay thuận chiều kim đồng hồ | Đặt hoặc bỏ đèn |
+| Nhấn phải / Shift + Enter | Xoay ngược chiều kim đồng hồ | Đặt hoặc bỏ dấu × |
+| Phím mũi tên | Di chuyển giữa các ô | Di chuyển giữa các ô |
+| Ctrl + Z / Ctrl + Shift + Z | Hoàn tác / làm lại | Hoàn tác / làm lại |
 
-## 📂 Cấu trúc chính
+**Gợi ý từ chính bảng của bạn.** Máy giữ hướng các ô Pipes đã chỉnh, hoặc giữ đèn và dấu × của Light Up để tìm bước tiếp theo. Khi các lựa chọn mâu thuẫn, máy tìm phương án sửa và giải thích trước. Bảng chỉ đổi khi bạn bấm **Áp dụng**; thao tác đó vẫn có thể hoàn tác.
+
+Tiến độ được lưu trên trình duyệt. Mỗi màn có thông báo hoàn thành, số nước đi và thời gian chơi; luật chi tiết nằm trong nút **Cách chơi**.
+
+## 🔎 Quan sát máy tìm lời giải
+
+<p align="center">
+  <img src="docs/images/demo.png" alt="Demo Greedy: bảng lời giải Pipes, thống kê tìm kiếm và các nút điều khiển phát lại" width="820">
+</p>
+
+- Chọn **DFS** hoặc **Greedy Best-First**, tiến/lùi từng trạng thái, kéo thanh chọn hoặc phát tự động.
+- Xem hoạt ảnh xoay ống và bảng lời giải mà vẫn giữ nguyên bảng đang chơi.
+- Chọn **giữ nguyên các lựa chọn** hoặc **cho phép sửa nước đã đi**.
+- Theo dõi số trạng thái đã xét, frontier lớn nhất, thời gian tìm kiếm và heuristic.
+
+Demo phát lại tối đa **350 trạng thái đầu đã xét** sau khi máy trả kết quả. Hai trạng thái liên tiếp có thể thuộc các nhánh khác nhau; đây là lịch sử xét trạng thái. DFS và Greedy dùng chung mô hình, thứ tự chọn biến và quy tắc cắt nhánh. Cả hai tìm lời giải hợp lệ, không bảo đảm ít thao tác nhất. [Đọc thiết kế →](docs/DESIGN.md)
+
+## 🛠️ Công nghệ và cấu trúc
+
+| Thành phần | Hiện thực |
+| --- | --- |
+| Giao diện | HTML, CSS, JavaScript modules, SVG và Web Animations API |
+| Máy chủ local | Python `http.server`, API JSON |
+| Bộ giải | DFS dùng stack; Greedy dùng heap ưu tiên theo heuristic |
+| Lưu tiến độ | `localStorage` trong trình duyệt |
+| Triển khai | WSGI + Gunicorn trên Linux; có cấu hình [Render](render.yaml) |
+| Kiểm tra | Python `unittest`, kiểm tra JavaScript bằng Node.js, Playwright tùy chọn |
 
 ```text
-├── app.py                 # Chạy ứng dụng local
+├── app.py                  # Khởi chạy web local
 ├── logic_lab/
-│   ├── games/
-│   │   ├── pipes.py       # Logic Pipes
-│   │   └── lightup.py     # Logic Light Up
-│   ├── search.py          # DFS và Greedy dùng chung
-│   ├── levels.py          # Dữ liệu màn chơi
-│   └── service.py         # Kiểm tra, giải và gợi ý
-├── web/                   # Giao diện
-├── tests/                 # Kiểm thử
-├── benchmark.py           # Đo hiệu năng
-├── inputs/                # Ví dụ JSON có nghiệm và vô nghiệm
-├── tools/                 # Tạo phụ lục, báo cáo, slide và gói nộp
-├── results/               # Kết quả đo
-├── docs/                  # Tài liệu chi tiết
-├── output/                # PDF báo cáo, PowerPoint và gói ZIP
-└── render.yaml            # Cấu hình triển khai Render
+│   ├── games/              # Luật Pipes và Light Up
+│   ├── search.py           # Bộ máy DFS / Greedy
+│   ├── service.py          # Kiểm tra, giải và gợi ý
+│   └── http_api.py         # Định tuyến API và tài nguyên web
+├── web/                    # Giao diện và hoạt ảnh
+├── inputs/                 # Ví dụ bài toán JSON
+├── tests/                  # Kiểm thử luật, API và giao diện
+├── benchmark.py            # Đo thời gian và bộ nhớ
+├── results/                # Kết quả JSON / CSV
+├── docs/                   # Thiết kế, thực nghiệm và ảnh giao diện
+└── output/                 # Báo cáo PDF, slide và gói nộp
 ```
 
-## 🧪 Kiểm thử
+## 🧪 Kiểm thử và thực nghiệm
+
+Chạy bộ kiểm thử Python:
 
 ```bash
 python -m unittest discover -s tests -v
-python benchmark.py --repeat 7 --suite extended --output results/benchmark.json
 ```
 
-Nếu có Node.js, kiểm tra thêm giao diện: `node tests/check_frontend.mjs`.
+Đo lại 26 input bằng hai giải thuật, 7 mẫu thời gian mỗi tổ hợp:
 
-Nếu Python không nằm trong PATH, đặt biến môi trường `PYTHON` thành đường dẫn trình thông dịch để các kiểm tra Node gọi đúng Python.
+```bash
+python benchmark.py --repeat 7 --suite extended --output tmp/benchmark.json
+```
 
-Kiểm tra trình duyệt thật là tùy chọn: cài Playwright (`npm install --no-save playwright`, `npx playwright install chromium`), rồi chạy `node tests/check_browser.mjs`. Có thể đặt `PLAYWRIGHT_MODULE` để dùng Playwright có sẵn, `CHROMIUM_EXECUTABLE` để chọn Chromium và `BROWSER_OUTPUT` để đổi thư mục ảnh (mặc định `tmp/browser`). Các kiểm tra này không cần cho việc chạy ứng dụng.
+Thời gian và bộ nhớ được đo trong hai lượt riêng. `peak_python_kib` là đỉnh cấp phát Python được theo dõi **trong search**, không phải tổng RAM tiến trình; phép đo loại trừ khởi tạo bài toán, UI, HTTP và trace. Kết quả `limit` nghĩa là chạm ngân sách và chưa có kết luận về nghiệm.
 
-Benchmark đo thời gian và bộ nhớ trong hai lượt riêng, có warm-up và lưu từng mẫu. `peak_python_kib` là peak cấp phát Python **trong search**, không phải tổng RAM của tiến trình; không gồm khởi tạo bài toán, UI, HTTP hoặc trace. JSON lưu input, mã băm và thông tin môi trường; CSV mở được bằng bảng tính. `--suite playable` đo 8 màn, `--suite extended` đo 26 input. Dùng `--input inputs/examples.json` để đo bộ riêng. `limit` luôn là chưa biết, không phải vô nghiệm.
+[Bảng so sánh đã lưu](docs/BENCHMARK.md) · [Dữ liệu JSON](results/benchmark.json) · [Dữ liệu CSV](results/benchmark.csv) · [Kết quả QA](docs/QA_RESULTS.md)
 
-## Giải từ terminal
+<details>
+<summary><strong>Kiểm tra JavaScript và trình duyệt (tùy chọn)</strong></summary>
+
+Cần Node.js để chạy đối chiếu luật và kiểm tra các luồng frontend:
+
+```bash
+node tests/check_frontend.mjs
+```
+
+Kiểm tra trình duyệt thật cần Playwright và Chromium:
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+node tests/check_browser.mjs
+```
+
+Nếu Python không nằm trong PATH, đặt biến môi trường `PYTHON` thành đường dẫn trình thông dịch. Bộ kiểm tra trình duyệt còn nhận `PLAYWRIGHT_MODULE`, `CHROMIUM_EXECUTABLE` và `BROWSER_OUTPUT`; ảnh mặc định lưu ở `tmp/browser`. Các công cụ này không bắt buộc để chơi hoặc chạy solver.
+
+</details>
+
+<details>
+<summary><strong>Giải từ terminal và dùng input riêng</strong></summary>
 
 ```bash
 python -m logic_lab --level pipes-5 --algorithm dfs --trace 20
-python -m logic_lab --input inputs/examples.json --algorithm greedy --output results/custom.json
-python -m logic_lab --list --output inputs/playable.json
+python -m logic_lab --input inputs/examples.json --algorithm greedy --output tmp/custom.json
+python -m logic_lab --list --output tmp/playable.json
 ```
 
-Input gồm `id`, `game`, `rows`, `cols` và `tiles` (Pipes, bitmask 1/2/4/8) hoặc `board` (Light Up, ký tự `.#01234`). Tệp nhận một bài hoặc danh sách bài, không cần đáp án. CLI xuất JSON; mã thoát 0 khi đã kết luận `solved`/`unsat`, 2 khi có `limit` hoặc lỗi tham số. Xem [ví dụ](inputs/examples.json).
+Input nhận một bài hoặc danh sách bài JSON, gồm `id`, `game`, `rows`, `cols` và `tiles` cho Pipes hoặc `board` cho Light Up. Không cần cung cấp đáp án. Xem [input mẫu](inputs/examples.json). CLI xuất JSON; mã thoát `0` khi đã kết luận `solved`/`unsat`, `2` khi có `limit` hoặc lỗi tham số.
 
-## Báo cáo và thuyết trình
+Benchmark cũng hỗ trợ `--suite playable` để đo 8 màn có sẵn và `--input inputs/examples.json` để đo bộ riêng.
 
-- [Báo cáo PDF](output/pdf/BTL1_Bao_cao.pdf) · [Nguồn báo cáo](docs/REPORT.md)
-- [PowerPoint](output/presentation/BTL1_Thuyet_trinh.pptx) · [Slide PDF](output/presentation/BTL1_Thuyet_trinh.pdf)
-- [Bảng thực nghiệm đầy đủ](docs/BENCHMARK.md) · [Dữ liệu CSV](results/benchmark.csv)
-- [Gói nộp](output/BTL1_submission.zip) · [Hướng dẫn chuẩn bị nộp và demo](docs/SUBMISSION.md)
+</details>
 
-Sau khi đo lại, chạy `python tools/summarize_benchmark.py` để cập nhật phụ lục. Tạo PDF bằng `python tools/build_report.py` (cần ReportLab và font Unicode); PowerPoint có thể chỉnh trực tiếp hoặc dựng lại bằng `tools/build_slides.mjs` trong môi trường Codex có Artifact Tool. Các thư viện tạo tài liệu là tùy chọn và không thuộc yêu cầu chạy bài. Đóng gói bằng `python tools/package_submission.py`.
+## 📚 Báo cáo và tài liệu
 
-## 📖 Tài liệu
+| Tài liệu | Nội dung |
+| --- | --- |
+| [Báo cáo PDF](output/pdf/BTL1_Bao_cao.pdf) · [Nguồn báo cáo](docs/REPORT.md) | Mô hình bài toán, giải thuật, hiện thực và đánh giá |
+| [PowerPoint](output/presentation/BTL1_Thuyet_trinh.pptx) · [Slide PDF](output/presentation/BTL1_Thuyet_trinh.pdf) | Tài liệu thuyết trình |
+| [Thiết kế hệ thống](docs/DESIGN.md) | Biểu diễn trạng thái, heuristic, cơ chế gợi ý và API |
+| [Checklist giao diện](docs/MANUAL_QA.md) | Các tình huống kiểm tra thủ công |
+| [Hướng dẫn nộp và demo](docs/SUBMISSION.md) · [Gói ZIP](output/BTL1_submission.zip) | Chuẩn bị tài liệu và chạy trên máy người chấm |
 
-- [Thiết kế thuật toán và cơ chế gợi ý](docs/DESIGN.md)
-- [Checklist kiểm tra giao diện](docs/MANUAL_QA.md)
-- [Kết quả kiểm thử đã thực hiện](docs/QA_RESULTS.md)
-- Luật tham khảo: [Pipes](https://www.puzzle-pipes.com/) · [Light Up](https://www.puzzle-light-up.com/)
-
-Các màn được tạo riêng và có thể có nhiều lời giải. Báo cáo công bố cả trường hợp DFS tốt hơn Greedy và ngược lại; không khẳng định tối ưu số thao tác. Trước khi nộp LMS, bổ sung tên nhóm, thành viên, MSSV và lớp vào tài liệu theo thông tin thực tế.
+Luật tham khảo: [Pipes](https://www.puzzle-pipes.com/) · [Light Up](https://www.puzzle-light-up.com/). Các màn trong ứng dụng được tạo riêng và có thể có nhiều lời giải.

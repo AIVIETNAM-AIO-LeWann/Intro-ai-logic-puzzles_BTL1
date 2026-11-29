@@ -1,0 +1,7 @@
+Asset: cover.png
+Purpose: decorative README cover; not an application screenshot or a solved-board example.
+Backend: built-in image_gen imagegen.
+The application screenshots used in README are the existing pipes.png, lightup.png and demo.png one directory above.
+
+Generation prompt:
+Create a premium editorial GitHub README cover for a Vietnamese educational logic puzzle project called Mạch / Logic Lab. Wide landscape composition approximately 2.5:1. Refined matte ivory background, forest green (#193f38), sage and pale chartreuse accents, small warm amber light accents. Architectural top-down / slight isometric sculptural design: an elegant grid of rounded ceramic square tiles whose thick dark green pipe segments form an intricate connected network on the right, interweaving visually with a second smaller Akari logic puzzle grid with a few glowing amber bulbs, dark numbered wall tiles, soft realistic shadows, tasteful paper texture. Left side quiet generous space with large beautifully typeset exact title 'MẠCH' and below 'LOGIC LAB'. Small English subtitle 'Pipes · Light Up · Search algorithms'. Strong Swiss editorial hierarchy, crisp readable typography, polished academic software showcase, sophisticated rather than childish. The puzzle objects are conceptual cover illustration, not a fake application screenshot. No charts, no benchmark numbers, no badges, no robot characters, no fake UI controls, no watermark. Keep every title and object comfortably inside frame. Opaque background.
